@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Music</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; }
+        .checkbox-group label { display: inline-block; margin-right: 15px; font-weight: normal; }
+        .error-message { color: red; margin-bottom: 15px; }
+        button { padding: 10px 15px; background-color: #28a745; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .links { margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Upload New Song</h2>
+
+    <div th:if="${message}" class="error-message">
+        <p th:text="${message}"></p>
+    </div>
+
+    <form th:action="@{/upload}" th:object="${songForm}" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="songName">Song Name:</label>
+            <input type="text" id="songName" th:field="*{songName}" required/>
+        </div>
+
+        <div class="form-group">
+            <label for="artist">Artist:</label>
+            <input type="text" id="artist" th:field="*{artist}" required/>
+        </div>
+
+        <div class="form-group">
+            <label>Genres:</label>
+            <div class="checkbox-group">
+                <span th:each="genre : ${availableGenres}">
+                    <input type="checkbox" th:field="*{genres}" th:value="${genre}" th:id="${'genre_' + genre}"/>
+                    <label th:for="${'genre_' + genre}" th:text="${genre}"></label>
+                </span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="file">Music File (.mp3, .wav, .ogg, .m4p):</label>
+            <input type="file" id="file" th:field="*{file}" accept=".mp3,.wav,.ogg,.m4p" required/>
+        </div>
+
+        <button type="submit">Upload</button>
+    </form>
+
+    <div class="links">
+        <a th:href="@{/list}">View uploaded songs</a>
+    </div>
+</div>
+
+</body>
+</html>
